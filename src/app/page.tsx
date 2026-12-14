@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cacheLife } from "next/cache";
 
 const projects = [
   {
@@ -52,7 +53,13 @@ const services = [
   },
 ];
 
-export default function Home() {
+async function CurrentYear() {
+  "use cache";
+  cacheLife("max");
+  return new Date().getFullYear();
+}
+
+export default async function Home() {
   return (
     <div className="min-h-screen bg-[#0b1220] text-slate-100">
       {/* Navigation */}
@@ -267,7 +274,7 @@ export default function Home() {
       {/* Footer */}
       <footer className="border-t border-slate-800/60 px-6 py-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm text-slate-500 sm:flex-row">
-          <p>© {new Date().getFullYear()} Elmahary Lab. All rights reserved.</p>
+          <p>© {await CurrentYear()} Elmahary Lab. All rights reserved.</p>
           <p>Built with care in Lagos, Nigeria.</p>
         </div>
       </footer>
