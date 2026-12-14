@@ -1,21 +1,29 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "Elmahary Lab — Analytical Thinking • Creative Production • AI Workflows",
+  metadataBase: new URL("https://elmahary-lab.vercel.app"),
+  title: {
+    default: "Elmahary Lab — Thoughtful digital solutions",
+    template: "%s | Elmahary Lab",
+  },
   description:
     "Abdulmalik Abduljeleel — Multidisciplinary digital professional combining quantitative analysis, video editing, and AI automation to solve practical problems. Based in Lagos, Nigeria.",
+  openGraph: {
+    title: "Elmahary Lab — Thoughtful digital solutions",
+    description:
+      "Analytical thinking, creative production, and AI-assisted workflows for practical problems. Independent practice in Lagos, Nigeria.",
+    url: "https://elmahary-lab.vercel.app",
+    siteName: "Elmahary Lab",
+    locale: "en_NG",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Elmahary Lab — Thoughtful digital solutions",
+    description:
+      "Analytical thinking, creative production, and AI-assisted workflows for practical problems.",
+  },
 };
 
 export default function RootLayout({
@@ -24,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en">
       <body className="min-h-screen antialiased">{children}</body>
     </html>
   );
