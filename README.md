@@ -1,8 +1,8 @@
-# Elmahary Lab — Portfolio Website
+# Elmahary Lab
 
-Modern portfolio site for **Abdulmalik Abduljeleel** (Elmahary Lab).
+An independent digital practice for **Abdulmalik Abduljeleel**, based in Lagos, Nigeria. The site explores practical work across quantitative analysis, video editing, and AI-assisted automation.
 
-Built with Next.js + Tailwind CSS. Blue & white theme.
+Built with Next.js App Router, React, and Tailwind CSS. The selected projects are concept studies; they do not represent shipped products or verified results.
 
 ## Quick Start
 
@@ -25,14 +25,15 @@ Open [http://localhost:3000](http://localhost:3000)
 
 You will get a free link like `elmahary-lab.vercel.app`
 
-## Contents
+## Site
 
-- Hero section
-- About
-- Selected Work (4 concept projects)
-- Services
-- Contact (email + LinkedIn)
+- Editorial homepage with studio introduction, capabilities, and four concept projects
+- Case studies at `/insightflow`, `/clipforge`, `/autoops`, and `/pulsetrack`
+- Responsive navigation, reduced-motion support, and custom inline-SVG project illustrations
+- Contact via email and LinkedIn
 
-## Customization
+## Content
 
-Edit `src/app/page.tsx` to change text, projects, or links.
+Project descriptions and case-study content live in `src/lib/projects.ts`. Homepage sections live in `src/app/page.tsx`; shared layout styles live in `src/app/globals.css`.
+
+The Next.js and Vercel configuration is unchanged.
